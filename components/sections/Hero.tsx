@@ -83,17 +83,29 @@ export default function Hero() {
       className="relative flex h-[100svh] w-full items-center justify-center overflow-hidden bg-ink"
     >
       <div className="absolute inset-0 overflow-hidden">
-        {reducedMotion ? (
-          <video
-            src="/videos/hero-clapperboard.mp4"
-            autoPlay
-            muted
-            loop
-            playsInline
-            className="h-full w-full object-cover opacity-60"
-          />
-        ) : (
-          <HeroMontage ref={montageRef} className="absolute inset-0 h-full w-full opacity-60" />
+        {/* Mobile: one autoplaying video (montage cross-cuts get blocked /
+            look like static photos on phones). Desktop keeps the montage. */}
+        <video
+          ref={(el) => {
+            if (el) {
+              el.muted = true;
+              el.playsInline = true;
+              el.play().catch(() => {});
+            }
+          }}
+          src="/videos/hero-clapperboard.mp4"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          poster="/images/clapperboard-hand.jpg"
+          className="h-full w-full object-cover opacity-70 md:hidden"
+        />
+        {!reducedMotion && (
+          <div className="absolute inset-0 hidden md:block">
+            <HeroMontage ref={montageRef} className="absolute inset-0 h-full w-full opacity-60" />
+          </div>
         )}
       </div>
 
