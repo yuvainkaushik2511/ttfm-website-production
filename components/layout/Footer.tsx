@@ -7,7 +7,6 @@ import { useLenis } from "@/lib/lenis";
 
 const EMAIL = "connect@thetruefamemedia.com";
 const WHATSAPP_HREF = "https://wa.me/919671213139";
-const YOUTUBE_HREF = "https://www.youtube.com/@bhagwatkirtan";
 
 const LEGAL_LINKS = [
   { label: "Privacy Policy", href: "/privacy-policy" },
@@ -122,9 +121,6 @@ export default function Footer() {
               className="hover:text-ember"
             >
               Instagram @thetruefamemedia
-            </a>
-            <a data-cursor="link" href={YOUTUBE_HREF} target="_blank" rel="noopener noreferrer" className="hover:text-ember">
-              YouTube &mdash; Bhagwat Kirtan
             </a>
             <button data-cursor="link" onClick={backToTop} className="text-left hover:text-ember">
               Back to top

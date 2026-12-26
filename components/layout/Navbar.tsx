@@ -12,7 +12,7 @@ const LINKS = [
   { label: "Work", href: "#work" },
   { label: "Services", href: "#pillars" },
   { label: "About", href: "#about" },
-  { label: "Creators", href: "/creators" },
+  { label: "Creators", href: "https://ttfm-creators-main.vercel.app/creators" },
   { label: "Contact", href: "#contact" },
 ];
 
