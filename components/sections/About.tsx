@@ -47,7 +47,7 @@ export default function About() {
     <section
       ref={sectionRef}
       id="about"
-      className="relative flex min-h-[85vh] items-center justify-center overflow-hidden border-t border-line bg-ink py-32 md:py-40"
+      className="relative flex min-h-[70svh] md:min-h-[85vh] items-center justify-center overflow-hidden border-t border-line bg-ink py-20 md:py-40"
     >
       <div ref={imageRef} className="absolute inset-0">
         <Image

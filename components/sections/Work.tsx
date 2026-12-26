@@ -70,6 +70,7 @@ function WorkRow({ item, data }: { item: Item; data: (typeof verticals)[number] 
     const st = ScrollTrigger.create({
       trigger: row,
       start: "top 85%",
+      once: true,
       onEnter: () => {
         gsap.to(media, { scale: 1, autoAlpha: 1, duration: 1.1, ease: "power3.out" });
         gsap.to(row.querySelectorAll("[data-text]"), {
@@ -102,19 +103,19 @@ function WorkRow({ item, data }: { item: Item; data: (typeof verticals)[number] 
 
   if (item.layout === "full") {
     return (
-      <div ref={rowRef} className="relative h-[85vh] w-full overflow-hidden">
+      <div ref={rowRef} className="relative h-[62svh] min-h-[420px] w-full overflow-hidden bg-ink-raised md:h-[85vh]">
         <div ref={mediaRef} className="absolute inset-0">
           <WorkMedia item={item} />
         </div>
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink via-ink/10 to-transparent" />
-        <div className="container-px absolute inset-x-0 bottom-12 md:bottom-16">{text}</div>
+        <div className="container-px absolute inset-x-0 bottom-8 md:bottom-16">{text}</div>
       </div>
     );
   }
 
   if (item.layout === "compact") {
     return (
-      <div ref={rowRef} className="container-px flex flex-col items-center gap-10 py-24 text-center md:py-32">
+      <div ref={rowRef} className="container-px flex flex-col items-center gap-8 py-14 text-center md:gap-10 md:py-32">
         <div ref={mediaRef} className="relative aspect-[4/5] w-full max-w-xs overflow-hidden rounded-sm md:max-w-sm">
           <WorkMedia item={item} />
         </div>
@@ -127,11 +128,11 @@ function WorkRow({ item, data }: { item: Item; data: (typeof verticals)[number] 
   return (
     <div
       ref={rowRef}
-      className={`container-px grid items-center gap-10 py-20 md:grid-cols-2 md:gap-16 md:py-28 ${
+      className={`container-px grid items-center gap-6 py-12 md:grid-cols-2 md:py-28 md:gap-16 md:py-28 ${
         imageFirst ? "" : "md:[&>*:first-child]:order-2"
       }`}
     >
-      <div ref={mediaRef} className="relative aspect-[3/4] w-full overflow-hidden md:aspect-[4/5]">
+      <div ref={mediaRef} className="relative aspect-[4/3] w-full overflow-hidden bg-ink-raised md:aspect-[4/5]">
         <WorkMedia item={item} />
       </div>
       {text}
@@ -142,7 +143,7 @@ function WorkRow({ item, data }: { item: Item; data: (typeof verticals)[number] 
 export default function Work() {
   return (
     <section id="work" className="relative overflow-hidden bg-ink">
-      <div className="container-px pt-24">
+      <div className="container-px pt-16 md:pt-24">
         <span className="eyebrow">Selected Work</span>
         <SplitHeading
           as="h2"
@@ -154,7 +155,7 @@ export default function Work() {
         </SplitHeading>
       </div>
 
-      <div className="mt-14 flex flex-col divide-y divide-line border-t border-line">
+      <div className="mt-10 flex md:mt-14 flex-col divide-y divide-line border-t border-line">
         {ITEMS.map((item) => {
           const data = verticals.find((v) => v.slug === item.slug);
           if (!data) return null;

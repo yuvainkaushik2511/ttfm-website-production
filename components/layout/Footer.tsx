@@ -95,6 +95,9 @@ export default function Footer() {
             <Link data-cursor="link" href="/creators" className="hover:text-ember">
               Creators
             </Link>
+            <a data-cursor="link" href="#contact" className="hover:text-ember">
+              Contact
+            </a>
           </nav>
         </div>
 

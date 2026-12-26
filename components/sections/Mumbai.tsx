@@ -36,7 +36,7 @@ export default function Mumbai() {
     <section
       ref={sectionRef}
       id="mumbai"
-      className="relative flex min-h-[85vh] flex-col items-center justify-center overflow-hidden border-t border-line bg-ink py-32 text-center"
+      className="relative flex min-h-[70svh] md:min-h-[85vh] flex-col items-center justify-center overflow-hidden border-t border-line bg-ink py-20 text-center md:py-32"
     >
       {!reducedMotion && (
         <video

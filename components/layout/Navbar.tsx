@@ -12,6 +12,7 @@ const LINKS = [
   { label: "Work", href: "#work" },
   { label: "Services", href: "#pillars" },
   { label: "About", href: "#about" },
+  { label: "Creators", href: "/creators" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -76,8 +77,8 @@ export default function Navbar() {
     }
     const target = document.querySelector(href);
     if (target) {
-      if (lenisRef?.current) lenisRef.current.scrollTo(target as HTMLElement, { duration: 1.4 });
-      else target.scrollIntoView({ behavior: "smooth" });
+      if (lenisRef?.current) lenisRef.current.scrollTo(target as HTMLElement, { duration: 1.4, offset: -72 });
+      else { const y = target.getBoundingClientRect().top + window.scrollY - 72; window.scrollTo({ top: y, behavior: "smooth" }); }
       return;
     }
     if (isCreators && href.startsWith("#")) router.push(`/creators${href}`);
@@ -88,13 +89,13 @@ export default function Navbar() {
       <header
         className={clsx(
           "fixed inset-x-0 top-0 z-[900] transition-all duration-500",
-          scrolled ? "py-3" : "py-6"
+          scrolled ? "py-3 max-md:py-0" : "py-6 max-md:py-0"
         )}
       >
         <div
           className={clsx(
             "container-px flex items-center justify-between border-b transition-all duration-500",
-            scrolled ? "border-line bg-ink/80 py-3 backdrop-blur-md" : "border-transparent"
+            scrolled ? "border-line bg-ink/85 py-3 backdrop-blur-md" : "border-transparent max-md:border-line max-md:bg-ink/90 max-md:py-3 max-md:backdrop-blur-md"
           )}
         >
           {isCreators ? (
@@ -153,7 +154,7 @@ export default function Navbar() {
             aria-label="Toggle menu"
             data-cursor="link"
             onClick={() => setMenuOpen((v) => !v)}
-            className="flex h-9 w-9 flex-col items-center justify-center gap-1.5 md:hidden"
+            className="flex h-11 w-11 flex-col items-center justify-center gap-1.5 md:hidden"
           >
             <span
               className={clsx(

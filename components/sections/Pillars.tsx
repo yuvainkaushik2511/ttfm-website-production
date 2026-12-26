@@ -81,7 +81,7 @@ export default function Pillars() {
   return (
     <section
       id="pillars"
-      className="relative overflow-hidden border-t border-line bg-ink py-28 md:py-36"
+      className="relative overflow-hidden border-t border-line bg-ink py-16 md:py-36"
     >
       <div className="container-px mx-auto max-w-6xl">
         <span className="eyebrow">The Process</span>
@@ -93,7 +93,7 @@ export default function Pillars() {
           One partner, every stage.
         </SplitHeading>
 
-        <div className="mt-16 grid gap-10 md:mt-20 md:grid-cols-[1fr_26rem] md:gap-16">
+        <div className="mt-10 grid gap-10 md:mt-20 md:mt-20 md:grid-cols-[1fr_26rem] md:gap-16">
           <div className="flex flex-col">
             {STAGES.map((stage, i) => (
               <div

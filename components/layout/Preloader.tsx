@@ -9,7 +9,7 @@ import { silhouetteWidth } from "@/lib/creatorSilhouette";
 import { creatorsTheme } from "@/lib/creatorsTheme";
 
 const CREATORS_SESSION_KEY = "ttfm:creators-preloaded";
-const CREATORS_DURATION_MS = 3400;
+const CREATORS_DURATION_MS = 1400;
 const MAIN_SESSION_KEY = "ttfm:main-preloaded";
 
 interface Particle {
@@ -196,7 +196,7 @@ export default function Preloader() {
     // never left staring at a stuck black screen — a throttled background tab,
     // a slow device, or a future timeline bug all resolve into the page after
     // at most 9s instead of hanging indefinitely.
-    const safetyTimeout = window.setTimeout(finish, 9000);
+    const safetyTimeout = window.setTimeout(finish, 2500);
 
     // buildTitleSequence: TTFM Production's entry — a film-title-card beat, not a
     // web loader. Coordinates -> wordmark letters -> full lockup -> a sweeping
@@ -221,23 +221,23 @@ export default function Preloader() {
       // explicitly faded too.
       return gsap
         .timeline({ defaults: { ease: "power3.out" }, onComplete: finish })
-        .fromTo(locationRef.current, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.35 }, 0.1)
-        .to(locationRef.current, { autoAlpha: 0, duration: 0.25 }, 0.6)
-        .to(ttfmChars, { autoAlpha: 1, yPercent: 0, duration: 0.4, stagger: 0.04 }, 0.75)
-        .to(productionRef.current, { autoAlpha: 1, x: 0, duration: 0.35, ease: "power2.out" }, 1.25)
-        .to(lineRef.current, { scaleX: 1, duration: 0.4, ease: "power2.inOut" }, 1.5)
-        .to(scrollHintRef.current, { autoAlpha: 1, duration: 0.25 }, 1.75)
-        .to(textLayerRef.current, { autoAlpha: 0, duration: 0.3 }, 2.3)
+        .fromTo(locationRef.current, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.2 }, 0)
+        .to(locationRef.current, { autoAlpha: 0, duration: 0.15 }, 0.25)
+        .to(ttfmChars, { autoAlpha: 1, yPercent: 0, duration: 0.3, stagger: 0.03 }, 0.15)
+        .to(productionRef.current, { autoAlpha: 1, x: 0, duration: 0.25, ease: "power2.out" }, 0.4)
+        .to(lineRef.current, { scaleX: 1, duration: 0.25, ease: "power2.inOut" }, 0.55)
+        .to(scrollHintRef.current, { autoAlpha: 1, duration: 0.2 }, 0.65)
+        .to(textLayerRef.current, { autoAlpha: 0, duration: 0.2 }, 0.85)
         .to(
           panels,
           {
             yPercent: (i) => (i === 0 ? -100 : 100),
-            duration: 0.6,
+            duration: 0.35,
             ease: "power4.inOut",
           },
-          2.6
+          0.95
         )
-        .to(rootRef.current, { autoAlpha: 0, duration: 0.35 }, 2.9);
+        .to(rootRef.current, { autoAlpha: 0, duration: 0.2 }, 1.1);
     };
 
     if (reducedMotion) {
@@ -270,7 +270,7 @@ export default function Preloader() {
     }
 
     if (readSessionSkip(CREATORS_SESSION_KEY)) {
-      const tl = buildTitleSequence();
+      const tl = gsap.timeline({ onComplete: finish }).set(rootRef.current, { autoAlpha: 0 }, 0.1);
       return () => {
         window.clearTimeout(safetyTimeout);
         tl?.kill();
@@ -332,16 +332,22 @@ export default function Preloader() {
       )
       .to(
         rootRef.current?.querySelectorAll(".preloader-mark") ?? [],
-        { autoAlpha: 1, scale: 1, duration: 0.5, ease: "power3.out" },
-        2.0
+        { autoAlpha: 1, scale: 1, duration: 0.35, ease: "power3.out" },
+        0.55
       )
       .to(
         rootRef.current?.querySelectorAll(".preloader-mark") ?? [],
-        { yPercent: -110, duration: 0.6, ease: "power4.inOut" },
-        2.9
+        { yPercent: -110, duration: 0.3, ease: "power4.inOut" },
+        1.05
       )
-      .to(rootRef.current, { autoAlpha: 0, duration: 0.5 }, 3.0);
+      .to(rootRef.current, { autoAlpha: 0, duration: 0.25 }, 1.1);
 
+    skipRef.current = () => {
+      tl.kill();
+      gsap.ticker.remove(tick);
+      writeSessionSkip(CREATORS_SESSION_KEY);
+      finish();
+    };
     return () => {
       window.clearTimeout(safetyTimeout);
       tl.kill();
@@ -399,7 +405,7 @@ export default function Preloader() {
         <button
           type="button"
           onClick={() => skipRef.current?.()}
-          className="eyebrow absolute bottom-6 right-6 text-paper-dim/50 transition-colors hover:text-paper md:bottom-12 md:right-12"
+          className="eyebrow absolute bottom-6 right-6 flex min-h-11 items-center rounded-full border border-paper/30 bg-white/10 px-5 py-3 text-paper transition-colors hover:bg-white/20 md:bottom-12 md:right-12"
         >
           Skip
         </button>
@@ -429,6 +435,13 @@ export default function Preloader() {
           <span className="text-paper-dim">/ 100</span>
         </span>
       </div>
+      <button
+        type="button"
+        onClick={() => skipRef.current?.()}
+        className="eyebrow absolute bottom-6 right-6 flex min-h-11 items-center rounded-full border border-paper/30 bg-white/10 px-5 py-3 text-paper transition-colors hover:bg-white/20 md:bottom-12 md:right-12"
+      >
+        Skip
+      </button>
     </div>
   );
 }

@@ -177,3 +177,24 @@ html.lenis-stopped {
     scroll-behavior: auto !important;
   }
 }
+
+/* Mobile interface fixes */
+section[id] {
+  scroll-margin-top: 76px;
+}
+/* SplitText masks clip descenders at tight leading */
+.split-line,
+.split-word,
+.split-char {
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+}
+@media (max-width: 767px) {
+  .eyebrow {
+    letter-spacing: 0.2em;
+  }
+  img,
+  video {
+    max-width: 100%;
+  }
+}

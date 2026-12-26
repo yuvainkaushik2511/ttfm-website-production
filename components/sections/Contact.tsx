@@ -39,8 +39,8 @@ export default function Contact() {
 
     const st = ScrollTrigger.create({
       trigger: section,
-      start: "top 75%",
-      end: "top 30%",
+      start: "top 90%",
+      end: "top 45%",
       scrub: 0.6,
       onUpdate: (self) => {
         gsap.set(image, { clipPath: `inset(0% 0% ${100 - self.progress * 100}% 0%)` });
@@ -59,7 +59,7 @@ export default function Contact() {
     <section
       ref={sectionRef}
       id="contact"
-      className="relative overflow-hidden border-t border-line bg-ink py-32 md:py-44"
+      className="relative overflow-hidden border-t border-line bg-ink py-20 md:py-44"
     >
       <div ref={imageRef} className="absolute inset-0">
         <Image
@@ -81,7 +81,7 @@ export default function Contact() {
         <SplitHeading
           as="h2"
           type="chars"
-          className="font-headline mt-6 text-[13vw] leading-[0.9] text-paper sm:text-[8vw] md:text-[5.5vw]"
+          className="font-headline mt-6 text-[13vw] leading-[0.98] pb-[0.08em] text-paper sm:text-[8vw] md:text-[5.5vw]"
         >
           Have a story worth making?
         </SplitHeading>
@@ -92,14 +92,14 @@ export default function Contact() {
           target="_blank"
           rel="noopener noreferrer"
           cursorLabel="Start"
-          className="mt-14 rounded-full bg-paper px-9 py-5 font-display text-base font-medium text-ink hover:bg-ember"
+          className="relative z-10 mt-10 min-h-[52px] rounded-full bg-paper px-9 py-5 font-display text-base font-semibold !text-ink opacity-100 hover:bg-ember hover:!text-paper md:mt-14"
         >
           Start a Project
         </MagneticButton>
 
-        <FrameLine className="mt-20 max-w-2xl" />
+        <FrameLine className="mt-12 max-w-2xl md:mt-20" />
 
-        <div className="mt-10 grid w-full max-w-2xl grid-cols-2 gap-x-6 gap-y-8 text-left md:grid-cols-4">
+        <div className="mt-10 grid w-full max-w-2xl grid-cols-1 gap-x-6 gap-y-6 text-left min-[420px]:grid-cols-2 md:grid-cols-4">
           {CONTACT_ROWS.map((row) => (
             <a
               key={row.label}
@@ -107,10 +107,10 @@ export default function Contact() {
               target={row.href.startsWith("http") ? "_blank" : undefined}
               rel={row.href.startsWith("http") ? "noopener noreferrer" : undefined}
               data-cursor="link"
-              className="group"
+              className="group block min-h-11 min-w-0 py-1"
             >
               <span className="eyebrow block text-steel">{row.label}</span>
-              <span className="mt-2 block text-sm text-paper transition-colors group-hover:text-ember">
+              <span className="mt-2 block text-sm text-paper [overflow-wrap:anywhere] transition-colors group-hover:text-ember">
                 {row.value}
               </span>
             </a>

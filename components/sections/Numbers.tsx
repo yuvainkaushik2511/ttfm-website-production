@@ -38,7 +38,7 @@ export default function Numbers() {
   return (
     <section
       ref={sectionRef}
-      className="relative overflow-hidden border-t border-line bg-ink py-24 md:py-32"
+      className="relative overflow-hidden border-t border-line bg-ink py-16 md:py-32"
     >
       <div ref={imageRef} className="absolute inset-0">
         <Image

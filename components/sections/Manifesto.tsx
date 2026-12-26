@@ -73,7 +73,7 @@ export default function Manifesto() {
     <section
       ref={sectionRef}
       id="manifesto"
-      className="relative overflow-hidden border-t border-line bg-ink py-28 md:py-40"
+      className="relative overflow-hidden border-t border-line bg-ink py-16 md:py-40"
     >
       <div className="container-px relative mx-auto max-w-6xl">
         <div className="grid gap-8 md:grid-cols-[12rem_1fr] md:gap-16">

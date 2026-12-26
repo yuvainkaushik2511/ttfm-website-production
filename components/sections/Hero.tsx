@@ -102,7 +102,7 @@ export default function Hero() {
       {/* Asymmetric frame: brand mark top-left, statement center-right, location
           bottom-left, scroll cue bottom-right — deliberately not centered. */}
       <div className="pointer-events-none absolute inset-0 z-10 p-6 md:p-12">
-        <div className="absolute left-6 top-6 flex items-center gap-3 md:left-12 md:top-12">
+        <div className="absolute left-6 top-24 hidden items-center gap-3 md:left-12 md:top-12 md:flex">
           <span ref={timecodeRef} className="font-body text-xs tabular-nums text-paper-dim/60">
             00:00
           </span>
@@ -132,7 +132,7 @@ export default function Hero() {
             trigger="preload"
             stagger={0.04}
             skew
-            className="font-headline text-[12vw] leading-[0.9] tracking-tight text-paper sm:text-[10vw] md:text-[8vw] lg:text-[7vw]"
+            className="font-headline text-[12vw] leading-[0.98] pb-[0.08em] tracking-tight text-paper sm:text-[10vw] md:text-[8vw] lg:text-[7vw]"
           >
             Stories in motion.
           </SplitHeading>

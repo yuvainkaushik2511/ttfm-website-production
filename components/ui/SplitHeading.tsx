@@ -79,11 +79,18 @@ export default function SplitHeading({
           ease: "power4.out",
         };
 
-        if (trigger === "scroll") {
+        const rect = el.getBoundingClientRect();
+        const alreadyVisible = rect.top < window.innerHeight * 0.95 && rect.bottom > 0;
+        if (trigger === "scroll" && !alreadyVisible) {
           gsap.to(targets, {
             ...anim,
-            scrollTrigger: { trigger: el, start },
+            scrollTrigger: { trigger: el, start, once: true },
           });
+          // Safety: never leave a heading hidden if ScrollTrigger misses
+          // (anchor jump, scroll restoration, fast flick on mobile).
+          window.setTimeout(() => {
+            gsap.to(targets, { yPercent: 0, opacity: 1, duration: 0.4, overwrite: "auto" });
+          }, 3500);
         } else {
           gsap.to(targets, anim);
         }
