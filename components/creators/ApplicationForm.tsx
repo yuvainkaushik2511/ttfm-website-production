@@ -24,6 +24,7 @@ export default function ApplicationForm() {
     currentStepDef,
     isLastStep,
     isFirstStep,
+    isSubmitting,
     error,
     setField,
     next,
@@ -65,7 +66,7 @@ export default function ApplicationForm() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (isLastStep) {
-      submit();
+      void submit();
     } else {
       next();
     }
@@ -151,7 +152,8 @@ export default function ApplicationForm() {
                     ) : (
                       <input
                         id={currentStepDef.fieldName}
-                        type="text"
+                        type={currentStepDef.fieldName === "email" ? "email" : "text"}
+                        autoComplete={currentStepDef.fieldName === "email" ? "email" : currentStepDef.fieldName === "name" ? "name" : undefined}
                         value={values[currentStepDef.fieldName] ?? ""}
                         onChange={(e) => setField(currentStepDef.fieldName, e.target.value)}
                         placeholder={currentStepDef.placeholder}
@@ -172,14 +174,18 @@ export default function ApplicationForm() {
               <button
                 type="button"
                 onClick={back}
-                disabled={isFirstStep}
+                disabled={isFirstStep || isSubmitting}
                 data-cursor="link"
                 className="eyebrow text-paper-dim transition-colors hover:text-paper disabled:opacity-0"
               >
                 Back
               </button>
-              <MagneticButton className="rounded-full bg-paper px-8 py-4 font-display text-base font-medium text-ink hover:bg-ember">
-                {isLastStep ? "Submit Application" : "Continue"}
+              <MagneticButton
+                type="submit"
+                disabled={isSubmitting}
+                className="rounded-full bg-paper px-8 py-4 font-display text-base font-medium text-ink hover:bg-ember disabled:cursor-not-allowed disabled:opacity-60"
+              >
+                {isSubmitting ? "Submitting…" : isLastStep ? "Submit Application" : "Continue"}
               </MagneticButton>
             </div>
           </form>

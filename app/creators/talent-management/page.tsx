@@ -1,0 +1,21 @@
+import type {Metadata} from "next";
+import Link from "next/link";
+export const metadata:Metadata={title:"Private Celebrity & Talent Representation | TTFM Creators",description:"Confidential representation enquiries for celebrities, agencies and their authorized managers."};
+const capabilities=[
+ ["DISCREET ENQUIRIES","Brands and fans enquire through a managed channel. Private manager contact information stays private."],
+ ["CONFIDENTIAL RATE CARDS","Custom quotes, appearance fees, endorsements and exclusivity terms do not need to be published."],
+ ["MANAGER-FIRST ONBOARDING","Professional managers can request representation verification without linking a celebrity's Instagram."],
+ ["CONTROLLED PROFILE RIGHTS","Public listing, marketing and commercial authorization are separate decisions."],
+ ["SECURE BOOKING WORKFLOW","Requests require review, confirmed deliverables and verified payments before fulfillment."],
+ ["VOLUNTARY LAUNCH PROMOTION","Optional booking announcement and Instagram collab, never a mandatory account-access request."]
+];
+export default function TalentManagementPage(){return <div className="min-h-screen bg-[#090b0f] pb-28 pt-32 text-[#f2eee5]">
+ <div className="container-px mx-auto max-w-7xl"><Link href="/creators" className="text-xs uppercase tracking-[.17em] text-[#c5b187]">← TTFM Creators</Link>
+ <div className="mt-14 grid gap-12 lg:grid-cols-[1fr_.68fr] lg:items-center">
+ <div><span className="text-xs uppercase tracking-[.3em] text-[#d4bd90]">TTFM / Private talent desk</span><h1 className="font-editorial mt-7 text-6xl leading-[.98] md:text-8xl">Extraordinary talent.<br/><span className="text-[#c8b184]">Without compromise.</span></h1><p className="mt-8 max-w-2xl text-base leading-8 text-[#aaa9a5]">A discreet partnership experience for public figures, established creators and authorized managers. No Instagram login. No compulsory public rate card. No unapproved endorsement.</p>
+ <div className="mt-9 flex flex-wrap gap-4"><Link href="/creators/verify" className="rounded-full bg-[#c6ae7f] px-7 py-4 text-sm font-semibold text-[#131517]">Verify manager / account →</Link><Link href="/creators/join" className="rounded-full border border-[#c6ae7f]/45 px-7 py-4 text-sm text-[#e3cfaa]">Apply for talent representation</Link></div></div>
+ <div className="rounded-[2.5rem] border border-[#cbb788]/25 bg-[radial-gradient(circle_at_30%_20%,rgba(201,177,131,.16),transparent_55%),#151a1f] p-9 md:p-12"><span className="text-xs tracking-[.25em] text-[#d4bd90]">PRIVATE DESK / POLICY</span><div className="mt-10 space-y-7">{["NO PASSWORD SHARING","NO PUBLIC PRICE REQUIREMENT","AUTHORITY VERIFIED OFF-PLATFORM","OPT-IN PROMOTION ONLY"].map((item,i)=><div key={item} className="flex items-center gap-4 border-b border-white/10 pb-6"><span className="font-editorial text-3xl text-[#c6ae7f]">0{i+1}</span><span className="text-xs tracking-[.12em] text-[#f1e4d0]">{item}</span></div>)}</div><p className="mt-8 text-xs leading-6 text-[#aaa9a7]">Account-control verification is distinct from commercial representation authorization. Published profiles must be separately approved.</p></div>
+ </div>
+ <div className="mt-24"><span className="text-xs uppercase tracking-[.25em] text-[#d4bd90]">Private talent experience</span><h2 className="font-editorial mt-5 text-5xl">The infrastructure behind every partnership.</h2><div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">{capabilities.map(([title,desc])=><article key={title} className="rounded-3xl border border-[#c6ae7f]/15 bg-white/[.025] p-7"><p className="text-xs tracking-[.16em] text-[#d6bd90]">{title}</p><p className="mt-5 text-sm leading-7 text-[#aaa9a7]">{desc}</p></article>)}</div></div>
+ <div className="mt-20 border-t border-[#c6ae7f]/20 pt-12"><h2 className="font-editorial text-4xl">A discreet commercial process.</h2><p className="mt-5 max-w-3xl text-sm leading-7 text-[#aaa9a7]">Independent manager verification → talent approval → private brand enquiry → individual quote → creator acceptance → verified payment → contracted deliverables. Payments and representation terms activate only after provider and agreement checks.</p><Link href="/creators/brands" className="mt-7 inline-flex rounded-full border border-[#c6ae7f]/40 px-6 py-4 text-sm text-[#e5cda3]">Request a confidential talent brief →</Link></div>
+ </div></div>}

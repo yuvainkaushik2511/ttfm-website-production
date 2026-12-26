@@ -12,12 +12,13 @@ interface UseMultiStepFormResult {
   currentStepDef: ApplicationStepDef;
   isLastStep: boolean;
   isFirstStep: boolean;
+  isSubmitting: boolean;
   error: string | null;
   setField: (name: string, value: string) => void;
   next: () => void;
   back: () => void;
   submitted: boolean;
-  submit: () => void;
+  submit: () => Promise<void>;
 }
 
 export function useMultiStepForm(): UseMultiStepFormResult {
@@ -26,6 +27,7 @@ export function useMultiStepForm(): UseMultiStepFormResult {
   const [values, setValues] = useState<FormValues>({});
   const [error, setError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const currentStepDef = applicationSteps[step];
   const isLastStep = step === applicationSteps.length - 1;
@@ -43,6 +45,10 @@ export function useMultiStepForm(): UseMultiStepFormResult {
       setError("This field is required.");
       return false;
     }
+    if (def.fieldName === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+      setError("Enter a valid email address.");
+      return false;
+    }
     return true;
   }, [step, values]);
 
@@ -53,17 +59,37 @@ export function useMultiStepForm(): UseMultiStepFormResult {
   }, [validateCurrent]);
 
   const back = useCallback(() => {
+    if (isSubmitting) return;
     setDirection(-1);
     setError(null);
     setStep((s) => Math.max(s - 1, 0));
-  }, []);
+  }, [isSubmitting]);
 
-  const submit = useCallback(() => {
-    if (!validateCurrent()) return;
-    setSubmitted(true);
-    // No backend/API route or server action exists anywhere else in this
-    // codebase to send this to yet — wire this up once one does.
-  }, [validateCurrent]);
+  const submit = useCallback(async () => {
+    if (!validateCurrent() || isSubmitting) return;
+
+    setError(null);
+    setIsSubmitting(true);
+    try {
+      const response = await fetch("/api/creator-applications", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(values),
+      });
+      const result = (await response.json().catch(() => null)) as { error?: string } | null;
+
+      if (!response.ok) {
+        setError(result?.error ?? "We could not submit your application. Please try again.");
+        return;
+      }
+
+      setSubmitted(true);
+    } catch {
+      setError("We could not submit your application. Please check your connection and try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
+  }, [isSubmitting, validateCurrent, values]);
 
   return {
     step,
@@ -72,6 +98,7 @@ export function useMultiStepForm(): UseMultiStepFormResult {
     currentStepDef,
     isLastStep,
     isFirstStep,
+    isSubmitting,
     error,
     setField,
     next,

@@ -14,6 +14,8 @@ interface MagneticButtonProps {
   className?: string;
   strength?: number;
   onClick?: () => void;
+  type?: "button" | "submit" | "reset";
+  disabled?: boolean;
   /** Contextual cursor-bubble text (CustomCursor's data-cursor-label) — e.g.
    * "Start" for the contact CTA, per TTFM's cursor language. */
   cursorLabel?: string;
@@ -28,13 +30,15 @@ export default function MagneticButton({
   className,
   strength = 0.4,
   onClick,
+  type,
+  disabled = false,
   cursorLabel,
 }: MagneticButtonProps) {
   const ref = useRef<HTMLElement | null>(null);
   const isTouch = useIsTouchDevice();
 
   const handleMove = (e: React.MouseEvent) => {
-    if (isTouch || !ref.current) return;
+    if (disabled || isTouch || !ref.current) return;
     const rect = ref.current.getBoundingClientRect();
     const relX = e.clientX - rect.left - rect.width / 2;
     const relY = e.clientY - rect.top - rect.height / 2;
@@ -65,6 +69,9 @@ export default function MagneticButton({
       href={href}
       target={target}
       rel={rel}
+      type={type}
+      disabled={disabled}
+      aria-disabled={disabled || undefined}
       onClick={onClick}
       onMouseMove={handleMove}
       onMouseLeave={handleLeave}

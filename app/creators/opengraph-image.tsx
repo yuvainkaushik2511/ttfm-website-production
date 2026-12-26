@@ -47,7 +47,7 @@ export default function OpengraphImage() {
             display: "flex",
           }}
         >
-          Creators are the new media companies.
+          Find. Book. Collaborate.
         </div>
       </div>
     ),

@@ -1,0 +1,5 @@
+import Link from "next/link";
+import type { Metadata } from "next";
+import MediaKitBuilder from "@/components/creators/MediaKitBuilder";
+export const metadata: Metadata = {title: "Free Creator Media Kit Builder | TTFM Creators",description:"Create a creator portfolio and downloadable media kit for brand enquiries."};
+export default function MediaKitPage(){return <div className="min-h-screen bg-ink pt-32 pb-24"><div className="container-px mx-auto max-w-7xl"><Link href="/creators" className="text-xs text-paper-dim hover:text-ember">← Back to marketplace</Link><span className="eyebrow mt-12 block text-ember">Creator Tools · Free</span><h1 className="font-display mt-4 text-5xl font-semibold text-paper md:text-7xl">Build your media kit.</h1><p className="mb-12 mt-5 max-w-2xl text-sm leading-7 text-paper-dim">Make your professional pitch sharper. Generate a printable portfolio from details you control—no account needed.</p><MediaKitBuilder /></div></div>}

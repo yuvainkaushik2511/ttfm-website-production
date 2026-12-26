@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
 import { gsap } from "@/lib/gsap";
 import { useLenis } from "@/lib/lenis";
@@ -16,10 +16,11 @@ const LINKS = [
 ];
 
 const CREATORS_LINKS = [
-  { label: "Universe", href: "#universe" },
-  { label: "Reels", href: "#reels" },
-  { label: "Growth", href: "#growth" },
-  { label: "Stories", href: "#stories" },
+  { label: "Discover", href: "#discover" },
+  { label: "Campaigns", href: "/creators/campaign-planner" },
+  { label: "Talent Desk", href: "/creators/talent-management" },
+  { label: "For Creators", href: "/creators/join" },
+  { label: "Verify Profile", href: "/creators/verify" },
 ];
 
 export default function Navbar() {
@@ -27,11 +28,12 @@ export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const lenisRef = useLenis();
+  const router = useRouter();
   const pathname = usePathname();
   const isCreators = pathname?.startsWith("/creators") ?? false;
   const links = isCreators ? CREATORS_LINKS : LINKS;
-  const ctaLabel = isCreators ? "Apply Now" : "Let's Build";
-  const ctaHref = isCreators ? "#apply" : "#contact";
+  const ctaLabel = isCreators ? "Brand Brief" : "Let's Build";
+  const ctaHref = isCreators ? "/creators/brands" : "#contact";
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -68,11 +70,17 @@ export default function Navbar() {
 
   const goTo = (href: string) => {
     setMenuOpen(false);
+    if (href.startsWith("/")) {
+      router.push(href);
+      return;
+    }
     const target = document.querySelector(href);
     if (target) {
       if (lenisRef?.current) lenisRef.current.scrollTo(target as HTMLElement, { duration: 1.4 });
       else target.scrollIntoView({ behavior: "smooth" });
+      return;
     }
+    if (isCreators && href.startsWith("#")) router.push(`/creators${href}`);
   };
 
   return (
@@ -91,7 +99,7 @@ export default function Navbar() {
         >
           {isCreators ? (
             <Link
-              href="/"
+              href="/creators"
               data-cursor="link"
               data-cursor-label="TTFM"
               className="font-display text-lg font-semibold tracking-tight text-paper"

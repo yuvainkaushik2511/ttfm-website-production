@@ -72,7 +72,7 @@ export default function MediaSlot({
       );
     }
     // eslint-disable-next-line @next/next/no-img-element
-    return <img className={className} src={mediaSrc} alt="" />;
+    return <img className={className} src={mediaSrc} alt="" loading="lazy" decoding="async" />;
   }
 
   return <PanelCanvas draw={visual ?? fallback} className={className} />;

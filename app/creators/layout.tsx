@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import CreatorsThemeScope from "@/components/creators/CreatorsThemeScope";
 import CreatorsAmbient from "@/components/creators/CreatorsAmbient";
+import {siteUrl} from "@/lib/siteUrl";
 
-const SITE_URL = "https://thetruefamemedia.com";
-const TITLE = "TTFM Creators — The next generation of creators";
+const SITE_URL = siteUrl;
+const TITLE = "TTFM Creators — Book Influencers, Creator Bites & Brand Collaborations";
 const DESCRIPTION =
-  "TTFM Creators is a creator growth ecosystem. We discover, build, produce and scale creators into brands.";
+  "Discover approved Indian creators and influencers for personalised video bites, birthdays, Instagram collaborations, store visits, events and brand campaigns.";
 
 export const metadata: Metadata = {
   title: TITLE,

@@ -1,0 +1,3 @@
+import Link from "next/link";import type {Metadata} from "next";import StaffDashboard from "@/components/creators/StaffDashboard";
+export const metadata:Metadata={title:"TTFM Creators | Restricted Staff Console",robots:{index:false,follow:false}};
+export default function StaffPage(){return <div className="min-h-screen bg-ink pb-24 pt-32"><div className="container-px mx-auto max-w-7xl"><Link href="/creators/workspace" className="text-xs text-paper-dim hover:text-ember">← Workspace</Link><span className="eyebrow mt-12 block text-ember">Restricted Team Access</span><h1 className="font-display mb-10 mt-4 text-5xl font-semibold text-paper md:text-7xl">Operations Center.</h1><StaffDashboard /></div></div>}

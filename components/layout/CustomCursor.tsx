@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { gsap } from "@/lib/gsap";
 import { useIsTouchDevice } from "@/lib/useIsTouchDevice";
@@ -32,9 +32,7 @@ export default function CustomCursor() {
   const reducedMotion = useReducedMotion();
   const active = !isTouch && !reducedMotion;
   const pathname = usePathname();
-  // Captured once at mount like Preloader/Navbar/Footer's route branches — this
-  // component doesn't remount on client-side navigation either.
-  const [isCreators] = useState(() => pathname?.startsWith("/creators") ?? false);
+  const isCreators = pathname?.startsWith("/creators") ?? false;
 
   useEffect(() => {
     if (!active) {

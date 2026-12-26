@@ -6,6 +6,7 @@ import CustomCursor from "@/components/layout/CustomCursor";
 import Preloader from "@/components/layout/Preloader";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import {siteUrl, isCreatorsDeployment} from "@/lib/siteUrl";
 
 const bricolage = Bricolage_Grotesque({
   variable: "--font-bricolage",
@@ -29,10 +30,10 @@ const instrument = Instrument_Serif({
   display: "swap",
 });
 
-const SITE_URL = "https://thetruefamemedia.com";
-const TITLE = "TTFM Production — Film, Commercial & Creative Production";
+const SITE_URL = siteUrl;
+const TITLE = isCreatorsDeployment ? "TTFM Creators — Creator Marketplace & Brand Collaborations" : "TTFM Production — Film, Commercial & Creative Production";
 const DESCRIPTION =
-  "TTFM Production is a film and content production company creating cinematic films, series, commercials, music videos and branded stories.";
+  (isCreatorsDeployment ? "Discover approved creators, plan influencer campaigns and commission UGC content through TTFM Creators." : "TTFM Production is a film and content production company creating cinematic films, series, commercials, music videos and branded stories.");
 const GOOGLE_SITE_VERIFICATION = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
 
 export const metadata: Metadata = {
@@ -46,7 +47,7 @@ export const metadata: Metadata = {
     title: TITLE,
     description: DESCRIPTION,
     url: SITE_URL,
-    siteName: "TTFM Production",
+    siteName: isCreatorsDeployment ? "TTFM Creators" : "TTFM Production",
     type: "website",
     locale: "en_US",
   },

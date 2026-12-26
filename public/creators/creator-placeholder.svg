@@ -1,0 +1,12 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-label="Creator profile placeholder">
+  <defs>
+    <radialGradient id="g1" cx="30%" cy="25%" r="80%"><stop offset="0" stop-color="#7c3aed" stop-opacity=".45"/><stop offset="1" stop-color="#09090b" stop-opacity="0"/></radialGradient>
+    <radialGradient id="g2" cx="80%" cy="70%" r="70%"><stop offset="0" stop-color="#06b6d4" stop-opacity=".3"/><stop offset="1" stop-color="#09090b" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1200" height="900" fill="#09090b"/>
+  <rect width="1200" height="900" fill="url(#g1)"/>
+  <rect width="1200" height="900" fill="url(#g2)"/>
+  <circle cx="600" cy="350" r="135" fill="#f3f1ea" fill-opacity=".14"/>
+  <path d="M345 760c28-160 128-245 255-245s227 85 255 245" fill="#f3f1ea" fill-opacity=".12"/>
+  <text x="600" y="825" text-anchor="middle" fill="#f3f1ea" fill-opacity=".72" font-family="Arial, sans-serif" font-size="36" letter-spacing="8">TTFM CREATORS</text>
+</svg>

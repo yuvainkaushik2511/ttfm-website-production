@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
+import {siteUrl} from "@/lib/siteUrl";
 
-const SITE_URL = "https://thetruefamemedia.com";
+const SITE_URL = siteUrl;
 
 export default function robots(): MetadataRoute.Robots {
   return {

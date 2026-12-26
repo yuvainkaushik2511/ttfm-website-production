@@ -32,6 +32,14 @@ npm run start
      you when you add `thetruefamemedia.com` as a property (Settings → Ownership verification →
      HTML tag → copy just the `content="..."` value). Leave it unset if you haven't verified yet;
      the site works fine either way, and the meta tag only renders once this is set.
+   - `CREATOR_APPLICATION_WEBHOOK_URL` — production n8n/CRM webhook that receives `/creators`
+     application submissions. In production, the form intentionally returns an error rather than
+     showing a fake success state when this variable is missing.
+   - `CREATOR_APPLICATION_WEBHOOK_SECRET` — optional shared secret sent to the webhook in the
+     `x-ttfm-webhook-secret` request header.
+   - `CREATOR_REQUEST_WEBHOOK_URL` — production n8n/CRM webhook for fan booking requests and
+     brand campaign briefs from the TTFM Creators marketplace.
+   - `CREATOR_REQUEST_WEBHOOK_SECRET` — optional shared secret for booking/brief webhook calls.
 4. **Domains** — in the project's Settings → Domains, add `thetruefamemedia.com` (and
    `www.thetruefamemedia.com` if you want the `www` redirect) and follow Vercel's DNS
    instructions at your domain registrar.
