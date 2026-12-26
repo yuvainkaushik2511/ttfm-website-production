@@ -26,9 +26,9 @@ const HeroMontage = forwardRef<HTMLDivElement, { className?: string }>(function 
     const videos = videoRefs.current.filter((v): v is HTMLVideoElement => v !== null);
     if (!videos.length) return;
 
-    gsap.set(videos, { autoAlpha: 0 });
-    gsap.set(videos[0], { autoAlpha: 1 });
-    videos.forEach((v) => v.play().catch(() => {}));
+    gsap.set(videos, { opacity: 0 });
+    gsap.set(videos[0], { opacity: 1 });
+    videos[0].play().catch(() => {});
 
     let index = 0;
     let cancelled = false;
@@ -39,8 +39,9 @@ const HeroMontage = forwardRef<HTMLDivElement, { className?: string }>(function 
       // Quick cross-cut (fast crossfade), not a hard pop — "occasional slow
       // shot, occasional flash" per the brief's varied-transition note comes
       // from the per-clip hold durations, not the cut style itself.
-      gsap.to(videos[index], { autoAlpha: 0, duration: 0.25, ease: "power1.in" });
-      gsap.to(videos[next], { autoAlpha: 1, duration: 0.25, ease: "power1.out" });
+      videos[next].play().catch(() => {});
+      gsap.to(videos[index], { opacity: 0, duration: 0.25, ease: "power1.in", onComplete: () => videos[index].pause() });
+      gsap.to(videos[next], { opacity: 1, duration: 0.25, ease: "power1.out" });
       index = next;
       timeout = window.setTimeout(advance, CLIPS[index].holdMs);
     };
@@ -60,11 +61,19 @@ const HeroMontage = forwardRef<HTMLDivElement, { className?: string }>(function 
           key={clip.src}
           ref={(el) => {
             videoRefs.current[i] = el;
+            if (el) {
+              el.muted = true;
+              el.playsInline = true;
+              if (i === 0) el.play().catch(() => {});
+            }
           }}
           src={clip.src}
+          autoPlay={i === 0}
           muted
           loop
           playsInline
+          preload={i === 0 ? "auto" : "metadata"}
+          poster="/images/clapperboard-hand.jpg"
           className="absolute inset-0 h-full w-full object-cover"
         />
       ))}
